@@ -141,8 +141,22 @@ def renderizar(guion, estilo, proyecto_dir, timeout_total=1500, dry_run=False):
     if not art:
         print("[AVISO] La nube no entrego el artefacto short-final.", flush=True)
         return None
-    st, zip_data = _api(repo, token, "GET", f"actions/artifacts/{art['id']}/zip", timeout=300)
-    if st != 200 or not zip_data:
+    # OJO: la descarga del artefacto redirige a una URL firmada; con urllib el
+    # header Authorization viaja a ese host y GitHub responde error. requests
+    # lo retira al cambiar de host, por eso se descarga por aqui.
+    zip_data = b""
+    try:
+        import requests as _rq
+        _dl = _rq.get(f"https://api.github.com/repos/{repo}/actions/artifacts/{art['id']}/zip",
+                      headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+                      timeout=300)
+        if _dl.status_code == 200 and _dl.content[:2] == b"PK":
+            zip_data = _dl.content
+    except Exception:
+        zip_data = b""
+    if not zip_data:
+        _st, zip_data = _api(repo, token, "GET", f"actions/artifacts/{art['id']}/zip", timeout=300)
+    if not zip_data or zip_data[:2] != b"PK":
         print("[AVISO] No se pudo descargar el video de la nube.", flush=True)
         return None
     destino = os.path.join(proyecto_dir, "video_nube.mp4")
