@@ -1,35 +1,49 @@
 {
- "titulo": "prueba estilo referencia",
+ "titulo": "El error que mata tu negocio",
  "escenas": [
   {
-   "texto": "El sheriff y el vendedor",
-   "texto_voz": "El sheriff llegó a la tienda y vio cajas de vino prohibido sobre la mesa.",
-   "texto_pantalla": "llegó a la tienda",
-   "gancho_visual": "Sheriff enfadado entra y señala las cajas moradas; el vendedor con sombrero de pal se sorprende.",
-   "descripcion_visual": "Interior de tienda crema con cartel VINO PROHIBIDO, cajas moradas de uvas sobre mesa de madera, sheriff con uniforme navy y estrella mirando, vendedor con delantal rojo asombrado",
-   "audio": "Voz narradora con énfasis en prohibido",
-   "segundos": 6.2,
-   "segundos_real": 6.2
+   "texto": "Tu primer negocio está muerto.",
+   "texto_voz": "El 90% de los primeros negocios mueren por un solo error fatal.",
+   "texto_pantalla": "Tu negocio está muerto",
+   "gancho_visual": "Una pantalla de 'Error 404' roja y parpadeante cubriendo un logo de empresa.",
+   "descripcion_visual": "Close-up of a computer screen showing a red 404 error page, glitching effect, dark background.",
+   "prompt_imagen": "Close-up of a computer monitor displaying a red 404 error page, digital glitch effect, dark moody lighting, high contrast, cinematic style.",
+   "audio": "Voz grave y urgente, sonido de error digital agudo al inicio.",
+   "segundos": 6.88,
+   "segundos_real": 6.88
   },
   {
-   "texto": "Uvas en la caja",
-   "texto_voz": "El comerciante puso uvas en la caja mientras el sheriff miraba la mesa.",
-   "texto_pantalla": "puso uvas en la caja",
-   "gancho_visual": "El vendedor coloca racimos de uva en la caja morada; el observa con cejas fruncidas.",
-   "descripcion_visual": "Vendedor con sombrero de pal y delantal burdeos colocando uvas, sheriff observando al lado, mesa de madera con cajas moradas",
-   "audio": "Voz tranquila",
-   "segundos": 6.4,
-   "segundos_real": 6.4
+   "texto": "No es la competencia.",
+   "texto_voz": "No es la competencia ni el dinero. Es que intentas vender antes de validar.",
+   "texto_pantalla": "No es la competencia",
+   "gancho_visual": "Un gráfico de barras cayendo en picado mientras una mano intenta sostenerlo.",
+   "descripcion_visual": "Animated bar chart falling rapidly, a hand trying to stop it, fast-paced motion, red and blue colors.",
+   "prompt_imagen": "3D animated bar chart crashing down, a human hand trying to catch it, dynamic motion blur, corporate office background, dramatic lighting.",
+   "audio": "Voz clara y directa, sonido de caída pesada y eco.",
+   "segundos": 7.95,
+   "segundos_real": 7.95
   },
   {
-   "texto": "Ganó oro",
-   "texto_voz": "Pero si era uva de agua, el sheriff gritó y el comerciante ganó oro.",
-   "texto_pantalla": "ganó oro",
-   "gancho_visual": "Montaña de monedas doradas aparece; el comerciante celebra con los brazos arriba y el sheriff grita.",
-   "descripcion_visual": "Interior con pila enorme de monedas de oro, manos del público con billetes abajo, comerciante celebrando, sheriff gritando enfadado",
-   "audio": "Voz dramática con subida final",
-   "segundos": 6.5,
-   "segundos_real": 6.5
+   "texto": "Valida antes de construir.",
+   "texto_voz": "Valida la demanda primero. Si nadie lo quiere, no construyas nada.",
+   "texto_pantalla": "Valida antes de construir",
+   "gancho_visual": "Una persona mirando un teléfono con una lista de correos de clientes interesados.",
+   "descripcion_visual": "Person looking at smartphone showing email notifications, bright lighting, focused expression, shallow depth of field.",
+   "prompt_imagen": "Young entrepreneur looking at smartphone with email notifications, bright natural light, focused expression, modern office background, shallow depth of field.",
+   "audio": "Voz optimista y firme, sonido de notificación de correo electrónico suave.",
+   "segundos": 6.35,
+   "segundos_real": 6.35
+  },
+  {
+   "texto": "Aprende esto hoy.",
+   "texto_voz": "Aprende esto hoy. Sígueme para no cometer el mismo error.",
+   "texto_pantalla": "Sígueme para más",
+   "gancho_visual": "Un botón de 'Seguir' animado que se pulsa solo con un destello dorado.",
+   "descripcion_visual": "Animated 'Subscribe' button being clicked, golden flash effect, clean white background, simple and bold.",
+   "prompt_imagen": "Animated YouTube subscribe button being clicked, golden flash effect, clean white background, 3D render, minimal style.",
+   "audio": "Voz enérgica y rápida, sonido de clic satisfactorio y jingle final corto.",
+   "segundos": 5.82,
+   "segundos_real": 5.82
   }
  ]
 }
