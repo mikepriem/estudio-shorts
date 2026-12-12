@@ -227,11 +227,17 @@ def convertir(guion, estilo="historieta"):
             limpio = " ".join(x.lower().strip(".,!?¡¿;:") for x in ventana).strip()
             if not limpio:
                 continue
-            # El caption anterior termina de fundirse JUSTO cuando aparece este
-            # (el fundido dura 0.15s: se pide ate = ini_siguiente - 0.15 para que
-            # no se solapen nunca 2 textos).
+            # El caption anterior termina de fundirse JUSTO cuando aparece el
+            # nuevo. El motor: (a) hace aparecer el siguiente en ini-0.12s
+            # (ANTECIPA) con opacidad 1 instantanea, y (b) funde el anterior
+            # durante 0.15s desde `ate`. Para cero solape: ate + 0.15 <= ini-0.12
+            # -> ate = ini - 0.27. Nunca antes de su propia aparicion (t se
+            # recorta a >=0.04 en el motor: un ate negativo dejaba el caption
+            # visible TODA la linea de tiempo).
             try:
-                ate = round(palabras_glob[base_pal + wi + 1]["ini"] - 0.15, 3)
+                ini_prox = palabras_glob[base_pal + wi + 1]["ini"]
+                aparece = max(palabras_glob[base_pal + wi]["ini"] - 0.12, 0.04)
+                ate = max(round(ini_prox - 0.27, 3), round(aparece, 3))
             except Exception:
                 ate = round(t_acum + seg, 2)
             textos.append({
