@@ -38,6 +38,12 @@ jobs:
       - name: Chrome para HyperFrames
         uses: browser-actions/setup-chrome@v1
 
+      - name: Instalar FFmpeg (lo exige HyperFrames)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -1
+
       - name: Generar proyecto de escena con su motor (vertical)
         run: |
           python convertir_ficha.py guion.json ficha.json historieta
