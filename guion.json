@@ -1,0 +1,15 @@
+{
+ "titulo": "Gallo Ninja Gana",
+ "estilo": "historieta",
+ "escenas": [
+  {
+   "texto": "Un gallo ninja pelea en un techo contra otro gallo y gana",
+   "texto_voz": "Un gallo ninja pelea en un techo contra otro gallo y gana",
+   "texto_pantalla": "¡Duelo en el techo!",
+   "gancho_visual": "Dos gallos se miran fijamente en un techo al atardecer",
+   "descripcion_visual": "Two ninja roosters facing each other on a rooftop at sunset, dramatic wind",
+   "audio": "voz en off clara y energica",
+   "segundos": 4.0
+  }
+ ]
+}

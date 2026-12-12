@@ -1,0 +1,63 @@
+name: Render Short (motor estudio-animado)
+
+on:
+  workflow_dispatch:
+    inputs:
+      nota:
+        description: "Nombre del short (solo etiqueta)"
+        required: false
+        default: "short"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout (guion.json + ficha en este repo)
+        uses: actions/checkout@v4
+
+      - name: Clonar motor estudio-animado y preparar perfil
+        run: |
+          git clone --depth 1 https://github.com/luizflb/estudio-animado.git motor
+          mkdir -p $HOME/.animador/perfil
+          cp -r motor/ferramentas/perfil/. $HOME/.animador/perfil/
+          # Personaje principal por defecto (el repo solo trae secundarios)
+          grep -q 'RIGS\["principal_svg"\]' $HOME/.animador/perfil/pecas/rig2/pessoas_svg_def.js || cat >> $HOME/.animador/perfil/pecas/rig2/pessoas_svg_def.js <<'EOF'
+          window.RIGS["principal_svg"] = { tipo: "svg", pele: "clara", cabelo: { estilo: "raspado", cor: "#2a2018" }, olhos_cor: "#2a2018", roupa: { tipo: "social", cor: "#d84040", gravata: "#7a1f1f" }, calca: { tipo: "calca", cor: "#262b3a" }, sapato: { tipo: "social", cor: "#4a3220" } };
+          EOF
+          ls motor/ferramentas/scripts/motor_shorts.py
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Chrome para HyperFrames
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Generar proyecto de escena con su motor (vertical)
+        run: |
+          python convertir_ficha.py guion.json ficha.json historieta
+          python motor/ferramentas/scripts/motor_shorts.py ficha.json escena_out
+          ls -lh escena_out/
+
+      - name: Renderizar con HyperFrames
+        run: |
+          cd escena_out
+          npx --yes hyperframes@0.9.23 render
+          cd ..
+          mkdir -p output
+          found=$(find escena_out/renders -name "*.mp4" | head -1)
+          echo "MP4: $found"
+          cp "$found" output/short_final.mp4
+          ls -lh output/
+
+      - name: Subir video resultante
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-final
+          path: output/short_final.mp4
+          if-no-files-found: error

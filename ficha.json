@@ -1,0 +1,75 @@
+{
+ "id": "short1",
+ "mundo": "vertical",
+ "duracao": 4.0,
+ "estilo": "historieta",
+ "planos": [
+  {
+   "t": 0.0,
+   "cenario": {
+    "tipo": "ruaComercioV"
+   },
+   "camera": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    {
+     "t": 2.2,
+     "zoom": 1.16,
+     "x": 470,
+     "y": 980,
+     "ease": "power2.inOut"
+    }
+   ],
+   "atores": [
+    {
+     "id": "eu",
+     "rig": "principal",
+     "x": 300,
+     "pes": 1450,
+     "escala": 0.62,
+     "fala": true,
+     "acoes": [
+      {
+       "t": 0.0,
+       "piscar": true
+      },
+      {
+       "t": 3.67,
+       "gesto": "comemorar",
+       "lado": "d",
+       "dur": 1.1
+      },
+      {
+       "t": 3.67,
+       "expressao": "feliz"
+      }
+     ]
+    }
+   ],
+   "objetos": []
+  }
+ ],
+ "textos": [
+  {
+   "t": 0.05,
+   "texto": "GALLO NINJA GANA",
+   "x": 540,
+   "y": 190,
+   "tam": 68,
+   "ate": 4.0
+  },
+  {
+   "t": 0.05,
+   "texto": "¡DUELO EN EL TECHO!",
+   "x": 540,
+   "y": 1680,
+   "tam": 54,
+   "ate": 4.0
+  }
+ ],
+ "efeitos": []
+}

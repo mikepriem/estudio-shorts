@@ -1,0 +1,6 @@
+config_cloud.json
+escena_out/
+output/
+media/
+__pycache__/
+*.pyc
