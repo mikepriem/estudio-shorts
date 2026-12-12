@@ -21,10 +21,6 @@ jobs:
           git clone --depth 1 https://github.com/luizflb/estudio-animado.git motor
           mkdir -p $HOME/.animador/perfil
           cp -r motor/ferramentas/perfil/. $HOME/.animador/perfil/
-          # Personaje principal por defecto (el repo solo trae secundarios)
-          grep -q 'RIGS\["principal_svg"\]' $HOME/.animador/perfil/pecas/rig2/pessoas_svg_def.js || cat >> $HOME/.animador/perfil/pecas/rig2/pessoas_svg_def.js <<'EOF'
-          window.RIGS["principal_svg"] = { tipo: "svg", pele: "clara", cabelo: { estilo: "raspado", cor: "#2a2018" }, olhos_cor: "#2a2018", roupa: { tipo: "social", cor: "#d84040", gravata: "#7a1f1f" }, calca: { tipo: "calca", cor: "#262b3a" }, sapato: { tipo: "social", cor: "#4a3220" } };
-          EOF
           ls motor/ferramentas/scripts/motor_shorts.py
 
       - uses: actions/setup-python@v5
@@ -48,6 +44,9 @@ jobs:
         run: |
           python convertir_ficha.py guion.json ficha.json historieta
           python motor/ferramentas/scripts/motor_shorts.py ficha.json escena_out
+          # Estilo EXACTO de la referencia (piernas de palito, cabeza oval, ojos
+          # punto/grandes/fenda, rigs del vendedor/sheriff/viejos, captions...)
+          python aplicar_estilo.py escena_out
           ls -lh escena_out/
 
       - name: Renderizar con HyperFrames

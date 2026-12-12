@@ -1,26 +1,34 @@
 {
  "id": "short1",
- "mundo": "vertical",
- "duracao": 26.3,
- "estilo": "mundo3d",
+ "duracao": 19.1,
+ "estilo": "historieta",
+ "palavras": "palavras.json",
  "planos": [
   {
    "t": 0.0,
    "cenario": {
-    "tipo": "fundoLisoV"
+    "tipo": "restaurante"
    },
+   "atmosfera": false,
    "camera": [
     {
      "t": 0.0,
      "zoom": 1.0,
-     "x": 540,
-     "y": 960
+     "x": 960,
+     "y": 540
     },
     {
-     "t": 3.38,
-     "zoom": 1.16,
-     "x": 470,
-     "y": 980,
+     "t": "palavra:8",
+     "zoom": 1.12,
+     "x": 920,
+     "y": 560,
+     "ease": "power2.inOut"
+    },
+    {
+     "t": 5.85,
+     "zoom": 1.0,
+     "x": 960,
+     "y": 540,
      "ease": "power2.inOut"
     }
    ],
@@ -28,195 +36,688 @@
     {
      "id": "eu",
      "rig": "principal",
-     "x": 300,
-     "pes": 1450,
-     "escala": 0.62,
+     "x": 830,
+     "pes": 890,
+     "escala": 0.52,
      "fala": true,
      "acoes": [
       {
-       "t": 0.0,
+       "t": 0,
        "piscar": true
       }
      ]
-    }
-   ],
-   "objetos": []
-  },
-  {
-   "t": 6.15,
-   "cenario": {
-    "tipo": "fundoLisoV"
-   },
-   "camera": [
-    {
-     "t": 6.15,
-     "zoom": 1.0,
-     "x": 540,
-     "y": 960
     },
     {
-     "t": 9.85,
-     "zoom": 1.16,
-     "x": 470,
-     "y": 980,
-     "ease": "power2.inOut"
-    }
-   ],
-   "atores": [
-    {
-     "id": "eu",
-     "rig": "principal",
-     "x": 300,
-     "pes": 1450,
-     "escala": 0.62,
-     "fala": true,
+     "id": "seg",
+     "rig": "seguranca_svg",
+     "x": 1130,
+     "pes": 890,
+     "escala": 0.52,
      "acoes": [
       {
-       "t": 6.15,
+       "t": 0,
        "piscar": true
       },
       {
-       "t": 6.15,
-       "gesto": "pensar",
-       "lado": "d",
-       "dur": 1.2
-      },
-      {
-       "t": 6.15,
+       "t": "palavra:1",
        "expressao": "preocupado"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "tacaVinho",
+     "x": 1180,
+     "pes": 905,
+     "escala": 0.9
+    },
+    {
+     "tipo": "calendario",
+     "x": 1250,
+     "pes": 520,
+     "escala": 0.9
+    },
+    {
+     "tipo": "cartaz",
+     "x": 720,
+     "pes": 430,
+     "escala": 0.95,
+     "texto": "VINO PROHIBIDO",
+     "cor": "#8E2B3A",
+     "corTexto": "#F2C14E",
+     "tam": 46
+    }
+   ]
+  },
+  {
+   "t": 6.2,
+   "cenario": {
+    "tipo": "restaurante"
+   },
+   "atmosfera": false,
+   "camera": [
+    {
+     "t": 6.2,
+     "zoom": 1.12,
+     "x": 960,
+     "y": 540
+    },
+    {
+     "t": "palavra:26",
+     "zoom": 1.22,
+     "x": 920,
+     "y": 560,
+     "ease": "power2.inOut"
+    },
+    {
+     "t": 12.25,
+     "zoom": 1.12,
+     "x": 960,
+     "y": 540,
+     "ease": "power2.inOut"
+    }
+   ],
+   "atores": [
+    {
+     "id": "eu",
+     "rig": "principal",
+     "x": 830,
+     "pes": 890,
+     "escala": 0.52,
+     "fala": true,
+     "acoes": [
+      {
+       "t": 0,
+       "piscar": true
       },
       {
-       "t": 9.82,
-       "expressao": "surpreso"
+       "t": "palavra:23",
+       "andar_ate": 1080,
+       "dur": 1.4
       },
       {
-       "t": 9.82,
-       "gesto": "susto",
+       "t": "palavra:26",
+       "gesto": "apontar",
        "lado": "d",
-       "dur": 0.8
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "id": "seg",
+     "rig": "seguranca_svg",
+     "x": 1130,
+     "pes": 890,
+     "escala": 0.52,
+     "acoes": [
+      {
+       "t": 0,
+       "piscar": true
+      },
+      {
+       "t": "palavra:16",
+       "expressao": "preocupado"
       }
      ]
     }
    ],
-   "objetos": []
+   "objetos": [
+    {
+     "tipo": "calendario",
+     "x": 1250,
+     "pes": 520,
+     "escala": 0.9
+    }
+   ]
   },
   {
-   "t": 12.87,
+   "t": 12.6,
    "cenario": {
-    "tipo": "fundoLisoV"
+    "tipo": "restaurante"
    },
+   "atmosfera": false,
    "camera": [
     {
-     "t": 12.87,
-     "zoom": 1.0,
-     "x": 540,
-     "y": 960
+     "t": 12.6,
+     "zoom": 0.95,
+     "x": 960,
+     "y": 540
     },
     {
-     "t": 16.56,
-     "zoom": 1.16,
-     "x": 470,
-     "y": 980,
+     "t": "palavra:42",
+     "zoom": 1.06,
+     "x": 920,
+     "y": 560,
+     "ease": "power2.inOut"
+    },
+    {
+     "t": 18.75,
+     "zoom": 0.95,
+     "x": 960,
+     "y": 540,
      "ease": "power2.inOut"
     }
    ],
    "atores": [
     {
      "id": "eu",
-     "rig": "principal",
-     "x": 300,
-     "pes": 1450,
-     "escala": 0.62,
+     "rig": "principal2_svg",
+     "x": 830,
+     "pes": 890,
+     "escala": 0.52,
      "fala": true,
      "acoes": [
       {
-       "t": 12.87,
+       "t": 0,
        "piscar": true
+      },
+      {
+       "t": "palavra:41",
+       "gesto": "comemorar",
+       "lado": "d",
+       "dur": 1.1
+      },
+      {
+       "t": "palavra:41",
+       "expressao": "feliz"
       }
      ]
-    }
-   ],
-   "objetos": []
-  },
-  {
-   "t": 19.58,
-   "cenario": {
-    "tipo": "fundoLisoV"
-   },
-   "camera": [
-    {
-     "t": 19.58,
-     "zoom": 1.0,
-     "x": 540,
-     "y": 960
     },
     {
-     "t": 23.28,
-     "zoom": 1.16,
-     "x": 470,
-     "y": 980,
-     "ease": "power2.inOut"
-    }
-   ],
-   "atores": [
-    {
-     "id": "eu",
-     "rig": "principal",
-     "x": 300,
-     "pes": 1450,
-     "escala": 0.62,
-     "fala": true,
+     "id": "seg",
+     "rig": "seguranca_svg",
+     "x": 1130,
+     "pes": 890,
+     "escala": 0.52,
      "acoes": [
       {
-       "t": 19.58,
+       "t": 0,
        "piscar": true
+      },
+      {
+       "t": "palavra:29",
+       "expressao": "preocupado"
       }
      ]
     }
    ],
-   "objetos": []
+   "objetos": [
+    {
+     "tipo": "mesaLonga",
+     "x": 1240,
+     "pes": 925,
+     "escala": 0.85
+    },
+    {
+     "tipo": "montanhaDinheiro",
+     "x": 1240,
+     "pes": 875,
+     "escala": 0.62
+    },
+    {
+     "tipo": "sacoDinheiro",
+     "x": 680,
+     "pes": 910,
+     "escala": 0.55
+    },
+    {
+     "tipo": "maco",
+     "x": 820,
+     "pes": 915,
+     "escala": 0.8
+    },
+    {
+     "tipo": "maosMultidao",
+     "camada": "frente",
+     "x": 960,
+     "pes": 1080,
+     "escala": 0.5
+    },
+    {
+     "tipo": "moeda",
+     "x": 1050,
+     "pes": 520,
+     "escala": 0.7,
+     "cair": {
+      "quantas": 5,
+      "intervalo": 0.18,
+      "colunas": 3,
+      "dx": 70,
+      "dy": 320,
+      "escala": 0.7,
+      "t": "palavra:42"
+     }
+    },
+    {
+     "tipo": "calendario",
+     "x": 1250,
+     "pes": 520,
+     "escala": 0.9
+    }
+   ]
   }
  ],
  "textos": [
   {
-   "t": 0.05,
-   "texto": "VENDE MÁS HABLANDO MENOS",
+   "t": "palavra:1",
+   "texto": "el",
    "x": 540,
-   "y": 190,
-   "tam": 68,
-   "ate": 4.0
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:2"
   },
   {
-   "t": 0.05,
-   "texto": "HABLA MENOS, VENDE MÁS",
+   "t": "palavra:2",
+   "texto": "el sheriff",
    "x": 540,
-   "y": 1680,
-   "tam": 54,
-   "ate": 6.15
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:3"
   },
   {
-   "t": 6.2,
-   "texto": "ESCUCHA EL PROBLEMA REAL",
+   "t": "palavra:3",
+   "texto": "sheriff llegó",
    "x": 540,
-   "y": 1680,
-   "tam": 54,
-   "ate": 12.87
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:4"
   },
   {
-   "t": 12.92,
-   "texto": "MENOS PALABRAS, MÁS CIERRE",
+   "t": "palavra:4",
+   "texto": "llegó a",
    "x": 540,
-   "y": 1680,
-   "tam": 54,
-   "ate": 19.58
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:5"
   },
   {
-   "t": 19.63,
-   "texto": "SÍGUEME Y VENDE ESCUCHANDO",
+   "t": "palavra:5",
+   "texto": "a la",
    "x": 540,
-   "y": 1680,
-   "tam": 54,
-   "ate": 26.3
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:6"
+  },
+  {
+   "t": "palavra:6",
+   "texto": "la tienda",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:7"
+  },
+  {
+   "t": "palavra:7",
+   "texto": "tienda y",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:8"
+  },
+  {
+   "t": "palavra:8",
+   "texto": "y vio",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:9"
+  },
+  {
+   "t": "palavra:9",
+   "texto": "vio cajas",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:10"
+  },
+  {
+   "t": "palavra:10",
+   "texto": "cajas de",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:11"
+  },
+  {
+   "t": "palavra:11",
+   "texto": "de vino",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:12"
+  },
+  {
+   "t": "palavra:12",
+   "texto": "vino prohibido",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:13"
+  },
+  {
+   "t": "palavra:13",
+   "texto": "prohibido sobre",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:14"
+  },
+  {
+   "t": "palavra:14",
+   "texto": "sobre la",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:15"
+  },
+  {
+   "t": "palavra:15",
+   "texto": "la mesa",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": 6.2
+  },
+  {
+   "t": "palavra:16",
+   "texto": "el",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:17"
+  },
+  {
+   "t": "palavra:17",
+   "texto": "el comerciante",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:18"
+  },
+  {
+   "t": "palavra:18",
+   "texto": "comerciante puso",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:19"
+  },
+  {
+   "t": "palavra:19",
+   "texto": "puso uvas",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:20"
+  },
+  {
+   "t": "palavra:20",
+   "texto": "uvas en",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:21"
+  },
+  {
+   "t": "palavra:21",
+   "texto": "en la",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:22"
+  },
+  {
+   "t": "palavra:22",
+   "texto": "la caja",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:23"
+  },
+  {
+   "t": "palavra:23",
+   "texto": "caja mientras",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:24"
+  },
+  {
+   "t": "palavra:24",
+   "texto": "mientras el",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:25"
+  },
+  {
+   "t": "palavra:25",
+   "texto": "el sheriff",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:26"
+  },
+  {
+   "t": "palavra:26",
+   "texto": "sheriff miraba",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:27"
+  },
+  {
+   "t": "palavra:27",
+   "texto": "miraba la",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:28"
+  },
+  {
+   "t": "palavra:28",
+   "texto": "la mesa",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": 12.6
+  },
+  {
+   "t": "palavra:29",
+   "texto": "pero",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:30"
+  },
+  {
+   "t": "palavra:30",
+   "texto": "pero si",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:31"
+  },
+  {
+   "t": "palavra:31",
+   "texto": "si era",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:32"
+  },
+  {
+   "t": "palavra:32",
+   "texto": "era uva",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:33"
+  },
+  {
+   "t": "palavra:33",
+   "texto": "uva de",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:34"
+  },
+  {
+   "t": "palavra:34",
+   "texto": "de agua",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:35"
+  },
+  {
+   "t": "palavra:35",
+   "texto": "agua el",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:36"
+  },
+  {
+   "t": "palavra:36",
+   "texto": "el sheriff",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:37"
+  },
+  {
+   "t": "palavra:37",
+   "texto": "sheriff gritó",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:38"
+  },
+  {
+   "t": "palavra:38",
+   "texto": "gritó y",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:39"
+  },
+  {
+   "t": "palavra:39",
+   "texto": "y el",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:40"
+  },
+  {
+   "t": "palavra:40",
+   "texto": "el comerciante",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:41"
+  },
+  {
+   "t": "palavra:41",
+   "texto": "comerciante ganó",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": "palavra:42"
+  },
+  {
+   "t": "palavra:42",
+   "texto": "ganó oro",
+   "x": 540,
+   "y": 1275,
+   "tam": 66,
+   "cor": "#FFFFFF",
+   "placa": false,
+   "ate": 19.1
   }
  ],
  "efeitos": []

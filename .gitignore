@@ -1,6 +1,11 @@
 config_cloud.json
 escena_out/
+escena_ref/
 output/
 media/
+prueba_*/
 __pycache__/
 *.pyc
+ficha_ref.json
+guion_ref.json
+*.zip

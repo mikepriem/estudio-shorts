@@ -1,49 +1,35 @@
 {
- "titulo": "Vende más hablando menos",
+ "titulo": "prueba estilo referencia",
  "escenas": [
   {
-   "texto": "Habla menos. Vende más.",
-   "texto_voz": "Deja de hablar sin parar. El cliente que escucha, vende.",
-   "texto_pantalla": "Habla menos, vende más",
-   "gancho_visual": "Primer plano extremo: el vendedor se calla con el dedo en los labios mientras el cliente sonríe al sentirse escuchado.",
-   "descripcion_visual": "Bright modern office interior, young salesman raising finger to his lips in a shh gesture then lowering it to listen, close-up on his face, Spanish client talking animatedly in the blurred foreground, fast camera push-in, shallow depth of field",
-   "prompt_imagen": "Close-up vertical portrait of a young salesman shushing himself with finger to lips, listening intently, smiling Spanish client talking in blurred foreground, bright modern office, warm sunlight, photorealistic, 9:16",
-   "audio": "Voz firme y seca, pausa dramática de 0.5s tras parar, efecto de stop brusco",
-   "segundos": 6.15,
-   "segundos_real": 6.15
+   "texto": "El sheriff y el vendedor",
+   "texto_voz": "El sheriff llegó a la tienda y vio cajas de vino prohibido sobre la mesa.",
+   "texto_pantalla": "llegó a la tienda",
+   "gancho_visual": "Sheriff enfadado entra y señala las cajas moradas; el vendedor con sombrero de pal se sorprende.",
+   "descripcion_visual": "Interior de tienda crema con cartel VINO PROHIBIDO, cajas moradas de uvas sobre mesa de madera, sheriff con uniforme navy y estrella mirando, vendedor con delantal rojo asombrado",
+   "audio": "Voz narradora con énfasis en prohibido",
+   "segundos": 6.2,
+   "segundos_real": 6.2
   },
   {
-   "texto": "Escucha el problema real",
-   "texto_voz": "Pregunta una vez, luego escucha. Ahí descubres lo que realmente necesita.",
-   "texto_pantalla": "Escucha el problema real",
-   "gancho_visual": "El cliente señala un gráfico con frustración mientras el vendedor anota en silencio.",
-   "descripcion_visual": "Same bright office, salesman nodding silently while taking handwritten notes, client pointing frustrated at a sales chart on the desk, slow lateral camera movement, both characters in frame, natural light",
-   "prompt_imagen": "Vertical photorealistic scene, silent salesman nodding and writing notes while a frustrated client points at a declining sales chart on a desk, bright modern office, candid documentary style, 9:16",
-   "audio": "Voz cálida y pausada, ritmo lento, silencio de 1s para enfatizar la escucha, sin música",
-   "segundos": 6.72,
-   "segundos_real": 6.72
+   "texto": "Uvas en la caja",
+   "texto_voz": "El comerciante puso uvas en la caja mientras el sheriff miraba la mesa.",
+   "texto_pantalla": "puso uvas en la caja",
+   "gancho_visual": "El vendedor coloca racimos de uva en la caja morada; el observa con cejas fruncidas.",
+   "descripcion_visual": "Vendedor con sombrero de pal y delantal burdeos colocando uvas, sheriff observando al lado, mesa de madera con cajas moradas",
+   "audio": "Voz tranquila",
+   "segundos": 6.4,
+   "segundos_real": 6.4
   },
   {
-   "texto": "La respuesta corta cierra",
-   "texto_voz": "Responde breve, claro y directo. Menos palabras, más confianza y cierre.",
-   "texto_pantalla": "Menos palabras, más cierre",
-   "gancho_visual": "El vendedor desliza un acuerdo firmado con una sola frase subrayada sobre el escritorio.",
-   "descripcion_visual": "Close office shot, salesman sliding a signed one-page agreement across the desk with a smile, client reaching to sign, confident handshake, camera tilts down to the paper then up to their faces, bright warm light",
-   "prompt_imagen": "Vertical photorealistic close-up, salesman sliding a signed agreement across a desk, client signing with a pen, confident smiles, bright modern office, shallow depth of field, 9:16",
-   "audio": "Voz segura y enérgica, pausa antes de cierre, sonido suave de papel y firma",
-   "segundos": 6.71,
-   "segundos_real": 6.71
-  },
-  {
-   "texto": "Prueba hoy: escucha 80%",
-   "texto_voz": "Hoy pruébalo: escucha ochenta por ciento. Sígueme para vender sin gritar.",
-   "texto_pantalla": "Sígueme y vende escuchando",
-   "gancho_visual": "Ambos estrechan las manos sonriendo a cámara y el vendedor señala hacia abajo.",
-   "descripcion_visual": "Bright office final shot, salesman and happy client shaking hands looking at camera, salesman pointing down toward the follow button area, static camera with slight push-in, celebratory warm sunlight, vertical composition with space at the bottom for text",
-   "prompt_imagen": "Vertical photorealistic final scene, smiling salesman and satisfied client shaking hands looking directly at camera, bright modern office, warm light, space at bottom for caption, 9:16",
-   "audio": "Voz entusiasta y cercana, ritmo rápido, ding de notificación al final, pausa corta antes del CTA",
-   "segundos": 6.72,
-   "segundos_real": 6.72
+   "texto": "Ganó oro",
+   "texto_voz": "Pero si era uva de agua, el sheriff gritó y el comerciante ganó oro.",
+   "texto_pantalla": "ganó oro",
+   "gancho_visual": "Montaña de monedas doradas aparece; el comerciante celebra con los brazos arriba y el sheriff grita.",
+   "descripcion_visual": "Interior con pila enorme de monedas de oro, manos del público con billetes abajo, comerciante celebrando, sheriff gritando enfadado",
+   "audio": "Voz dramática con subida final",
+   "segundos": 6.5,
+   "segundos_real": 6.5
   }
  ]
 }

@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """Convierte nuestro guion tecnico (guion.json del panel) a la ficha del
-motor de estudio-animado (motor_shorts.py, mundo vertical 1080x1920).
+motor de estudio-animado (motor_shorts.py): planos con camara por palabra,
+actores con acciones palavra:N, objetos del catalogo por tema, textos y
+efeitos. Los tiempos de palabra se calculan proporcionales a los caracteres
+de cada texto_voz (palavras.json), igual que la sincronia local.
 
 Uso: python convertir_ficha.py <guion.json> <ficha.json> [estilo]
-Los tiempos de gesto van en "palavra:N" (inicio de la N-esima palabra de
-toda la narracion), igual que el motor original.
 """
 import json
 import sys
@@ -15,19 +16,6 @@ def _sin_acento(t):
     return "".join(c for c in unicodedata.normalize("NFD", t or "") if unicodedata.category(c) != "Mn").lower()
 
 
-def _cenario(escena):
-    t = _sin_acento((escena.get("texto_voz") or "") + " " + (escena.get("descripcion_visual") or ""))
-    if any(w in t for w in ("mar", "playa", "oceano", "barco", "vela")):
-        return "marAbertoV"
-    if any(w in t for w in ("bosque", "montana", "naturaleza", "campo", "arbol")):
-        return "terrenoCimaV"
-    if any(w in t for w in ("calle", "ciudad", "noche", "techo", "azotea", "rua")):
-        return "ruaComercioV"
-    if any(w in t for w in ("cafe", "restaurante", "casa", "cuarto", "habitacion", "oficina", "banco", "negocio", "dinero", "escuela", "hospital")):
-        return "quartoV"
-    return "fundoLisoV"
-
-
 def _seg_escena(esc):
     try:
         return float(esc.get("segundos_real") or esc.get("segundos") or 3.5)
@@ -35,32 +23,143 @@ def _seg_escena(esc):
         return 3.5
 
 
-def _acciones(escena, t_inicio, palabras_globales):
-    """Acciones del actor principal en el instante de cada palabra.
+def _palavras_de(guion):
+    """Tiempos ini/fim por palabra (aproximados por caracteres) para toda la narracion."""
+    palabras = []
+    t = 0.0
+    for esc in guion.get("escenas", []):
+        seg = _seg_escena(esc)
+        texto = (esc.get("texto_voz") or esc.get("texto") or "").strip()
+        words = texto.split()
+        if not words:
+            t += seg
+            continue
+        total_chars = sum(len(w) + 1 for w in words) or 1
+        acum = 0
+        for w in words:
+            ini = t + seg * acum / total_chars
+            acum += len(w) + 1
+            palabras.append({"palavra": w, "ini": round(ini, 3), "fim": round(t + seg * acum / total_chars, 3)})
+        t += seg
+    return palabras
 
-    Sin archivo de tiempos por palabra (palavras) usamos segundos calculados:
-    la palabra wi empieza en t_inicio + seg * wi/len(palabras) de su escena.
-    """
-    acciones = [{"t": round(t_inicio, 2), "piscar": True}]
+
+def _cenario(escena):
+    t = _sin_acento((escena.get("texto_voz") or "") + " " + (escena.get("descripcion_visual") or ""))
+    if any(w in t for w in ("vinedo", "viñedo", "vides", "vineyard")):
+        return "terrenoCima"
+    if any(w in t for w in ("vino", "vinho", "alcohol", "licor", "adega", "bodega", "uva", "vid", "wine")):
+        return "restaurante"
+    if any(w in t for w in ("mar", "playa", "oceano", "barco", "vela", "iate")):
+        return "marAberto"
+    if any(w in t for w in ("bosque", "montana", "naturaleza", "campo", "arbol", "praia")):
+        return "terrenoCima"
+    if any(w in t for w in ("vino", "vinho", "adega", "alcohol", "licor", "prohibicion", "proibicao")):
+        return "restaurante"
+    if any(w in t for w in ("cafe", "lanchonete", "cafeteria")):
+        return "balcaoLanchonete"
+    if any(w in t for w in ("banco", "cofre", "vault")):
+        return "cofre"
+    if any(w in t for w in ("restaurante", "comida")):
+        return "restaurante"
+    if any(w in t for w in ("dinero", "oro", "financ", "empresa", "escritorio", "negocio")):
+        return "andarEscritorio"
+    if any(w in t for w in ("casa", "hogar", "familia", "cuarto", "habitacion")):
+        return "salaApto"
+    if any(w in t for w in ("calle", "ciudad", "noche", "rua", "ruaComercio", "techo", "azotea", "prohibido", "sheriff", "tienda")):
+        return "ruaComercio"
+    if any(w in t for w in ("escuela", "clase", "universidad", "aula")):
+        return "salaApto"
+    return "quarto"
+
+
+def _segundo_actor(escena):
+    t = _sin_acento((escena.get("texto_voz") or "") + " " + (escena.get("texto_pantalla") or ""))
+    if any(w in t for w in ("guardia", "seguridad", "policia", "vigilante", "sheriff", "alguacil", "agente")):
+        return "seguranca_svg", "seg"
+    if any(w in t for w in ("mujer", "ella", "mama", "madre", "clienta", "gerente mujer")):
+        return "mulher_svg", "mulher"
+    if any(w in t for w in ("abuela", "abuelita", "vieja", "anciana", "senora mayor")):
+        return "mulher_velha_svg", "abuela"
+    if any(w in t for w in ("senor", "jefe", "gerente", "viejo", "abuelo", "cliente", "rival", "otro", "senhora")):
+        return "senhor_svg", "senhor"
+    if any(w in t for w in ("rival", "otro gallo", "contrincante", "enemigo")):
+        return "seguranca_svg", "rival"
+    return None, None
+
+
+def _objetos_escena(escena):
+    t = _sin_acento((escena.get("texto_voz") or "") + " " + (escena.get("descripcion_visual") or "") + " " + (escena.get("texto_pantalla") or ""))
+    objs = []
+    if any(w in t for w in ("calle", "ciudad", "rua", "transito", "carro", "auto")):
+        objs.append({"tipo": "carroHatch", "cor": "#e2544f", "camada": "frente", "x": -500, "pes": 1015, "escala": 0.55,
+                     "mover": {"t": 0.4, "ate_x": 2400, "dur": 3.2, "rodas": True}})
+    if any(w in t for w in ("cafe", "restaurante", "comida", "desayuno")):
+        objs.append({"tipo": "xicaraCafe", "x": 1240, "pes": 905, "escala": 0.9})
+        objs.append({"tipo": "pastel", "x": 780, "pes": 905, "escala": 0.8})
+    if any(w in t for w in ("oro", "dinero", "billete", "moneda", "riquez")):
+        objs.append({"tipo": "mesaLonga", "x": 1240, "pes": 925, "escala": 0.85})
+        objs.append({"tipo": "montanhaDinheiro", "x": 1240, "pes": 875, "escala": 0.62})
+        objs.append({"tipo": "sacoDinheiro", "x": 680, "pes": 910, "escala": 0.55})
+        objs.append({"tipo": "maco", "x": 820, "pes": 915, "escala": 0.8})
+        objs.append({"tipo": "maosMultidao", "camada": "frente", "x": 960, "pes": 1080, "escala": 0.5})
+        objs.append({"tipo": "moeda", "x": 1050, "pes": 520, "escala": 0.7,
+                     "cair": {"quantas": 5, "intervalo": 0.18, "colunas": 3, "dx": 70, "dy": 320, "escala": 0.7}})
+    if any(w in t for w in ("banco", "cofre", "vault")):
+        objs.append({"tipo": "cofreFechado", "x": 1260, "pes": 900, "escala": 0.8})
+    if any(w in t for w in ("negocio", "empresa", "financ", "credito", "deuda", "salario")):
+        objs.append({"tipo": "laptop", "x": 1220, "pes": 900, "escala": 0.9})
+        objs.append({"tipo": "graficoLinha", "x": 760, "pes": 430, "escala": 0.9})
+    if any(w in t for w in ("escuela", "libro", "tarea", "estudio", "clase")):
+        objs.append({"tipo": "quadroTarefas", "x": 700, "pes": 420, "escala": 0.85})
+    if any(w in t for w in ("casa", "hogar", "familia", "sala")):
+        objs.append({"tipo": "sofaGigante", "x": 1250, "pes": 905, "escala": 0.85})
+    if any(w in t for w in ("deporte", "futbol", "campeonato", "gana", "trofeo", "podio")):
+        objs.append({"tipo": "podio", "x": 1250, "pes": 905, "escala": 0.8})
+    if any(w in t for w in ("telefono", "celular", "llamada", "wifi", "internet")):
+        objs.append({"tipo": "celularGrande", "x": 1230, "pes": 880, "escala": 0.85})
+    if any(w in t for w in ("vino", "vinho", "adega", "licor", "alcohol")):
+        objs.append({"tipo": "tacaVinho", "x": 1180, "pes": 905, "escala": 0.9})
+    if any(w in t for w in ("calendario", "dias", "fecha", "tiempo", "semana", "ano", "mes")):
+        objs.append({"tipo": "calendario", "x": 1250, "pes": 520, "escala": 0.9})
+    if any(w in t for w in ("prohib", "ley", "regla", "norma", "multa")):
+        objs.append({"tipo": "cartaz", "x": 720, "pes": 430, "escala": 0.95,
+                     "texto": "VINO PROHIBIDO", "cor": "#8E2B3A", "corTexto": "#F2C14E",
+                     "tam": 46})
+    return objs
+
+
+def _acciones(escena, base_global):
+    """Acciones por palabra (palavra:N global, 1-based) segun las palabras de la escena."""
+    acciones = [{"t": 0, "piscar": True}]
     texto = (escena.get("texto_voz") or escena.get("texto") or "")
     palabras = texto.split()
-    seg = _seg_escena(escena)
     for wi, w in enumerate(palabras):
         wl = _sin_acento(w).strip(".,!?¡¿")
-        tn = round(t_inicio + seg * (wi / max(1, len(palabras))), 2)
+        tn = f"palavra:{base_global + wi + 1}"
         if any(k in wl for k in ("camina", "corre", "llega", "entra")):
-            acciones.append({"t": tn, "andar_ate": 760, "dur": 1.6})
-        elif any(k in wl for k in ("mira", "olha", "aqui", "esto", "vea", "observa")):
+            acciones.append({"t": tn, "andar_ate": 1080, "dur": 1.4})
+        elif any(k in wl for k in ("mira", "olha", "aqui", "esto", "vea", "observa", "ve", "muestra", "senala", "señala", "ensenna", "enseña")):
             acciones.append({"t": tn, "gesto": "apontar", "lado": "d", "dur": 1.0})
         elif any(k in wl for k in ("gana", "gano", "triunfa", "celebra", "campeon", "vence", "victoria")):
             acciones.append({"t": tn, "gesto": "comemorar", "lado": "d", "dur": 1.1})
             acciones.append({"t": tn, "expressao": "feliz"})
-        elif any(k in wl for k in ("piensa", "pregunta", "misterio", "duda", "porque")):
+        elif any(k in wl for k in ("piensa", "pregunta", "misterio", "duda")):
             acciones.append({"t": tn, "gesto": "pensar", "lado": "d", "dur": 1.2})
             acciones.append({"t": tn, "expressao": "preocupado"})
-        elif any(w in wl for w in ("increible", "sorpresa", "wow", "descubre", "impresionante")):
+        elif any(k in wl for k in ("increible", "sorpresa", "wow", "descubre", "impresionante")):
             acciones.append({"t": tn, "expressao": "surpreso"})
             acciones.append({"t": tn, "gesto": "susto", "lado": "d", "dur": 0.8})
+        elif any(k in wl for k in ("hola", "bienvenido", "saluda")):
+            acciones.append({"t": tn, "gesto": "acenar", "lado": "d", "dur": 1.0})
+            acciones.append({"t": tn, "expressao": "feliz"})
+        elif any(k in wl for k in ("pelea", "discute", "discusion", "bravo", "grita")):
+            acciones.append({"t": tn, "expressao": "bravo"})
+            acciones.append({"t": tn, "gesto": "apontar", "lado": "d", "dur": 1.0})
+        elif any(k in wl for k in ("sospecha", "miente", "engana", "enganan", "raro", "extrano")):
+            acciones.append({"t": tn, "expressao": "desconfiado"})
+        elif any(k in wl for k in ("telefono", "celular", "llama", "llamada")):
+            acciones.append({"t": tn, "gesto": "celular", "lado": "d", "dur": 1.2})
     return acciones
 
 
@@ -69,55 +168,83 @@ def convertir(guion, estilo="historieta"):
     planos = []
     textos = []
     t_acum = 0.0
-    palabras_globales = 0
+    base_pal = 0
     for i, esc in enumerate(escenas):
-        seg = float(esc.get("segundos_real") or esc.get("segundos") or 3.5)
-        tipo = _cenario(esc)
+        seg = _seg_escena(esc)
+        # Personaje MEDIANO dentro de la escena (no primer plano gigante):
+        # el escenario completo con utileria manda, el personaje actua en el.
+        _rig_principal = "principal2_svg" if any(w in _sin_acento((esc.get("texto_voz") or "") + " " + (esc.get("descripcion_visual") or "")) for w in ("oro", "dinero", "campo", "fabrica", "trabajador")) else "principal"
         actor = {
             "id": "eu",
-            "rig": "principal",
-            "x": 300,
-            "pes": 1450,
-            "escala": 0.62,
+            "rig": _rig_principal,
+            "x": 830,
+            "pes": 890,
+            "escala": 0.52,
             "fala": True,
-            "acoes": _acciones(esc, t_acum, palabras_globales),
+            "acoes": _acciones(esc, base_pal),
         }
-        plano = {
-            "t": round(t_acum, 2),
-            "cenario": {"tipo": tipo},
-            "camera": [
-                {"t": round(t_acum, 2), "zoom": 1.0, "x": 540, "y": 960},
-                {"t": round(t_acum + seg * 0.55, 2), "zoom": 1.16, "x": 470, "y": 980, "ease": "power2.inOut"},
-            ],
-            "atores": [actor],
-            "objetos": [],
-        }
-        planos.append(plano)
-        cap = (esc.get("texto_pantalla") or esc.get("texto") or "").strip()
-        if cap:
-            textos.append({
-                "t": round(t_acum + 0.05, 2),
-                "texto": cap.upper(),
-                "x": 540, "y": 1680, "tam": 54,
-                "ate": round(t_acum + seg, 2),
+        atores = [actor]
+        rig2, id2 = _segundo_actor(esc)
+        if rig2:
+            atores.append({
+                "id": id2, "rig": rig2, "x": 1130, "pes": 890, "escala": 0.52,
+                "acoes": [{"t": 0, "piscar": True},
+                          {"t": f"palavra:{base_pal + 1}", "expressao": "preocupado"}],
             })
-        palabras_globales += len((esc.get("texto_voz") or esc.get("texto") or "").split())
+        # Camara editorial: zoom a la palabra clave (como el montaje de referencia)
+        _palabras_esc = (esc.get("texto_voz") or esc.get("texto") or "").split()
+        _idx_trig = next((ii for ii, ww in enumerate(_palabras_esc)
+                          if any(k in _sin_acento(ww).strip(".,!?¡¿") for k in ("oro", "dinero", "gana", "celebra", "triunfa", "mira", "cafe", "wifi", "victoria", "campeon", "akí", "aqui"))),
+                         len(_palabras_esc) // 2)
+        # Planos variados por escena (ancho / medio) con movimiento suave:
+        # zoom base alterno y acercamiento leve en la palabra clave, nunca primer plano.
+        _zoom_base = [1.0, 1.12, 0.95, 1.08][i % 4]
+        _camara = [
+            {"t": round(t_acum, 2), "zoom": round(_zoom_base, 2), "x": 960, "y": 540},
+            {"t": f"palavra:{base_pal + _idx_trig + 1}", "zoom": round(min(1.22, _zoom_base * 1.12), 2), "x": 920, "y": 560, "ease": "power2.inOut"},
+            {"t": round(t_acum + seg - 0.35, 2), "zoom": round(_zoom_base, 2), "x": 960, "y": 540, "ease": "power2.inOut"},
+        ]
+        planos.append({
+            "t": round(t_acum, 2),
+            "cenario": {"tipo": _cenario(esc)},
+            # Estilo referencia: PLANO, sin nebulosa ni rayos de luz naranja
+            "atmosfera": False,
+            "camera": _camara,
+            "atores": atores,
+            "objetos": _objetos_escena(esc),
+        })
+        # La caida de monedas empieza en la palabra clave de ESTA escena
+        for _o in planos[-1].get("objetos", []):
+            if isinstance(_o.get("cair"), dict) and "t" not in _o["cair"]:
+                _o["cair"]["t"] = f"palavra:{base_pal + _idx_trig + 1}"
+        # Captions estilo referencia: VENTANA DE 2 PALABRAS, minusculas, blanco con
+        # contorno negro, SIN recuadro, sincronizadas palabra a palabra (palavra:N).
+        palabras_esc = (esc.get("texto_voz") or esc.get("texto") or "").split()
+        for wi, w in enumerate(palabras_esc):
+            ventana = [palabras_esc[wi - 1], w] if wi > 0 else [w]
+            limpio = " ".join(x.lower().strip(".,!?¡¿;:") for x in ventana).strip()
+            if not limpio:
+                continue
+            textos.append({
+                "t": f"palavra:{base_pal + wi + 1}",
+                "texto": limpio,
+                "x": 540, "y": 1275, "tam": 66, "cor": "#FFFFFF", "placa": False,
+                "ate": (round(t_acum + seg, 2) if wi >= len(palabras_esc) - 1
+                        else f"palavra:{base_pal + wi + 2}"),
+            })
+        base_pal += len(palabras_esc)
         t_acum += seg
     total = round(t_acum, 2)
-    if guion.get("titulo"):
-        textos.insert(0, {
-            "t": 0.05, "texto": guion["titulo"].upper(),
-            "x": 540, "y": 190, "tam": 68, "ate": round(min(4.0, total), 2),
-        })
-    return {
+    ficha = {
         "id": "short1",
-        "mundo": "vertical",
         "duracao": total,
         "estilo": estilo,
+        "palavras": "palavras.json",
         "planos": planos,
         "textos": textos,
         "efeitos": [],
     }
+    return ficha
 
 
 def main():
@@ -128,6 +255,10 @@ def main():
     ficha = convertir(guion, estilo)
     with open(ruta_ficha, "w", encoding="utf-8") as f:
         json.dump(ficha, f, ensure_ascii=False, indent=1)
+    import os
+    ruta_pal = os.path.join(os.path.dirname(os.path.abspath(ruta_ficha)), "palavras.json")
+    with open(ruta_pal, "w", encoding="utf-8") as f:
+        json.dump({"palavras": _palavras_de(guion)}, f, ensure_ascii=False, indent=1)
     print(f"FICHA_OK {ruta_ficha} planos={len(ficha['planos'])} dur={ficha['duracao']}s")
 
 

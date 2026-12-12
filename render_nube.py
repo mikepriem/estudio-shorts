@@ -80,6 +80,11 @@ def renderizar(guion, estilo, proyecto_dir, timeout_total=1500, dry_run=False):
         json.dump(guion, f, ensure_ascii=False, indent=1)
     with open(os.path.join(AQUI, "ficha.json"), "w", encoding="utf-8") as f:
         json.dump(ficha, f, ensure_ascii=False, indent=1)
+    try:
+        with open(os.path.join(AQUI, "palavras.json"), "w", encoding="utf-8") as f:
+            json.dump({"palavras": _cf._palavras_de(guion)}, f, ensure_ascii=False, indent=1)
+    except Exception:
+        pass
     if dry_run:
         print("[DEV] dry-run: subiria guion+ficha y dispararia el workflow", flush=True)
         return None
