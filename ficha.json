@@ -306,7 +306,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:2"
+   "ate": 0.101
   },
   {
    "t": "palavra:2",
@@ -316,7 +316,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:3"
+   "ate": 0.772
   },
   {
    "t": "palavra:3",
@@ -326,7 +326,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:4"
+   "ate": 1.274
   },
   {
    "t": "palavra:4",
@@ -336,7 +336,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:5"
+   "ate": 1.442
   },
   {
    "t": "palavra:5",
@@ -346,7 +346,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:6"
+   "ate": 1.693
   },
   {
    "t": "palavra:6",
@@ -356,7 +356,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:7"
+   "ate": 2.28
   },
   {
    "t": "palavra:7",
@@ -366,7 +366,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:8"
+   "ate": 2.447
   },
   {
    "t": "palavra:8",
@@ -376,7 +376,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:9"
+   "ate": 2.782
   },
   {
    "t": "palavra:9",
@@ -386,7 +386,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:10"
+   "ate": 3.285
   },
   {
    "t": "palavra:10",
@@ -396,7 +396,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:11"
+   "ate": 3.536
   },
   {
    "t": "palavra:11",
@@ -406,7 +406,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:12"
+   "ate": 3.955
   },
   {
    "t": "palavra:12",
@@ -416,7 +416,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:13"
+   "ate": 4.793
   },
   {
    "t": "palavra:13",
@@ -426,7 +426,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:14"
+   "ate": 5.296
   },
   {
    "t": "palavra:14",
@@ -436,7 +436,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:15"
+   "ate": 5.547
   },
   {
    "t": "palavra:15",
@@ -446,7 +446,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": 6.2
+   "ate": 6.05
   },
   {
    "t": "palavra:16",
@@ -456,7 +456,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:17"
+   "ate": 6.317
   },
   {
    "t": "palavra:17",
@@ -466,7 +466,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:18"
+   "ate": 7.383
   },
   {
    "t": "palavra:18",
@@ -476,7 +476,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:19"
+   "ate": 7.828
   },
   {
    "t": "palavra:19",
@@ -486,7 +486,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:20"
+   "ate": 8.272
   },
   {
    "t": "palavra:20",
@@ -496,7 +496,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:21"
+   "ate": 8.539
   },
   {
    "t": "palavra:21",
@@ -506,7 +506,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:22"
+   "ate": 8.806
   },
   {
    "t": "palavra:22",
@@ -516,7 +516,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:23"
+   "ate": 9.25
   },
   {
    "t": "palavra:23",
@@ -526,7 +526,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:24"
+   "ate": 10.05
   },
   {
    "t": "palavra:24",
@@ -536,7 +536,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:25"
+   "ate": 10.317
   },
   {
    "t": "palavra:25",
@@ -546,7 +546,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:26"
+   "ate": 11.028
   },
   {
    "t": "palavra:26",
@@ -556,7 +556,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:27"
+   "ate": 11.65
   },
   {
    "t": "palavra:27",
@@ -566,7 +566,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:28"
+   "ate": 11.917
   },
   {
    "t": "palavra:28",
@@ -576,7 +576,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": 12.6
+   "ate": 12.45
   },
   {
    "t": "palavra:29",
@@ -586,7 +586,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:30"
+   "ate": 12.921
   },
   {
    "t": "palavra:30",
@@ -596,7 +596,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:31"
+   "ate": 13.204
   },
   {
    "t": "palavra:31",
@@ -606,7 +606,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:32"
+   "ate": 13.58
   },
   {
    "t": "palavra:32",
@@ -616,7 +616,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:33"
+   "ate": 13.957
   },
   {
    "t": "palavra:33",
@@ -626,7 +626,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:34"
+   "ate": 14.24
   },
   {
    "t": "palavra:34",
@@ -636,7 +636,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:35"
+   "ate": 14.805
   },
   {
    "t": "palavra:35",
@@ -646,7 +646,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:36"
+   "ate": 15.088
   },
   {
    "t": "palavra:36",
@@ -656,7 +656,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:37"
+   "ate": 15.841
   },
   {
    "t": "palavra:37",
@@ -666,7 +666,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:38"
+   "ate": 16.407
   },
   {
    "t": "palavra:38",
@@ -676,7 +676,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:39"
+   "ate": 16.595
   },
   {
    "t": "palavra:39",
@@ -686,7 +686,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:40"
+   "ate": 16.878
   },
   {
    "t": "palavra:40",
@@ -696,7 +696,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:41"
+   "ate": 18.008
   },
   {
    "t": "palavra:41",
@@ -706,7 +706,7 @@
    "tam": 66,
    "cor": "#FFFFFF",
    "placa": false,
-   "ate": "palavra:42"
+   "ate": 18.479
   },
   {
    "t": "palavra:42",

@@ -170,6 +170,7 @@ def convertir(guion, estilo="historieta"):
     textos = []
     t_acum = 0.0
     base_pal = 0
+    palabras_glob = _palavras_de(guion)  # tiempos absolutos ini por palabra
     for i, esc in enumerate(escenas):
         seg = _seg_escena(esc)
         # Personaje MEDIANO dentro de la escena (no primer plano gigante):
@@ -226,12 +227,18 @@ def convertir(guion, estilo="historieta"):
             limpio = " ".join(x.lower().strip(".,!?¡¿;:") for x in ventana).strip()
             if not limpio:
                 continue
+            # El caption anterior termina de fundirse JUSTO cuando aparece este
+            # (el fundido dura 0.15s: se pide ate = ini_siguiente - 0.15 para que
+            # no se solapen nunca 2 textos).
+            try:
+                ate = round(palabras_glob[base_pal + wi + 1]["ini"] - 0.15, 3)
+            except Exception:
+                ate = round(t_acum + seg, 2)
             textos.append({
                 "t": f"palavra:{base_pal + wi + 1}",
                 "texto": limpio,
                 "x": 540, "y": 1275, "tam": 66, "cor": "#FFFFFF", "placa": False,
-                "ate": (round(t_acum + seg, 2) if wi >= len(palabras_esc) - 1
-                        else f"palavra:{base_pal + wi + 2}"),
+                "ate": ate,
             })
         base_pal += len(palabras_esc)
         t_acum += seg
