@@ -90,20 +90,25 @@ def _segundo_actor(escena):
 
 def _objetos_escena(escena):
     t = _sin_acento((escena.get("texto_voz") or "") + " " + (escena.get("descripcion_visual") or "") + " " + (escena.get("texto_pantalla") or ""))
+    ps = set(w.strip(".,;:!?¡¿()") for w in t.split())  # palabras exactas (evita "mes" en "mesa")
     objs = []
+    # Cartel de la tienda (como en la referencia): SIEMPRE en escenarios de
+    # restaurante, DETRAS de los personajes (camada meio) y con texto auto-ajustado.
+    if _cenario(escena) == "restaurante":
+        objs.append({"tipo": "cartaz", "x": 713, "pes": 494, "escala": 0.95, "camada": "meio",
+                     "w": 520, "texto": "VINO PROHIBIDO", "cor": "#8E2B3A", "corTexto": "#F2C14E"})
     if any(w in t for w in ("calle", "ciudad", "rua", "transito", "carro", "auto")):
         objs.append({"tipo": "carroHatch", "cor": "#e2544f", "camada": "frente", "x": -500, "pes": 1015, "escala": 0.55,
                      "mover": {"t": 0.4, "ate_x": 2400, "dur": 3.2, "rodas": True}})
-    if any(w in t for w in ("cafe", "restaurante", "comida", "desayuno")):
-        objs.append({"tipo": "xicaraCafe", "x": 1240, "pes": 905, "escala": 0.9})
-        objs.append({"tipo": "pastel", "x": 780, "pes": 905, "escala": 0.8})
     if any(w in t for w in ("oro", "dinero", "billete", "moneda", "riquez")):
-        objs.append({"tipo": "mesaLonga", "x": 1240, "pes": 925, "escala": 0.85})
-        objs.append({"tipo": "montanhaDinheiro", "x": 1240, "pes": 875, "escala": 0.62})
-        objs.append({"tipo": "sacoDinheiro", "x": 680, "pes": 910, "escala": 0.55})
-        objs.append({"tipo": "maco", "x": 820, "pes": 915, "escala": 0.8})
+        # Centro de la mesa (la referencia apila el oro EN MEDIO, al frente).
+        # Rango visible en zoom 0.95: mundo x 640..1280.
+        objs.append({"tipo": "mesaLonga", "x": 660, "pes": 950, "escala": 0.9})
+        objs.append({"tipo": "montanhaDinheiro", "x": 622, "pes": 970, "escala": 0.45})
+        objs.append({"tipo": "sacoDinheiro", "x": 700, "pes": 940, "escala": 0.6})
+        objs.append({"tipo": "maco", "x": 1240, "pes": 950, "escala": 0.8})
         objs.append({"tipo": "maosMultidao", "camada": "frente", "x": 960, "pes": 1080, "escala": 0.5})
-        objs.append({"tipo": "moeda", "x": 1050, "pes": 520, "escala": 0.7,
+        objs.append({"tipo": "moeda", "x": 960, "pes": 520, "escala": 0.7,
                      "cair": {"quantas": 5, "intervalo": 0.18, "colunas": 3, "dx": 70, "dy": 320, "escala": 0.7}})
     if any(w in t for w in ("banco", "cofre", "vault")):
         objs.append({"tipo": "cofreFechado", "x": 1260, "pes": 900, "escala": 0.8})
@@ -119,13 +124,9 @@ def _objetos_escena(escena):
     if any(w in t for w in ("telefono", "celular", "llamada", "wifi", "internet")):
         objs.append({"tipo": "celularGrande", "x": 1230, "pes": 880, "escala": 0.85})
     if any(w in t for w in ("vino", "vinho", "adega", "licor", "alcohol")):
-        objs.append({"tipo": "tacaVinho", "x": 1180, "pes": 905, "escala": 0.9})
-    if any(w in t for w in ("calendario", "dias", "fecha", "tiempo", "semana", "ano", "mes")):
+        pass  # la cristaleria ya viene en el escenario de restaurante
+    if ps & {"calendario", "semana", "fecha", "dias", "dia", "mes", "ano", "tiempo"}:
         objs.append({"tipo": "calendario", "x": 1250, "pes": 520, "escala": 0.9})
-    if any(w in t for w in ("prohib", "ley", "regla", "norma", "multa")):
-        objs.append({"tipo": "cartaz", "x": 720, "pes": 430, "escala": 0.95,
-                     "texto": "VINO PROHIBIDO", "cor": "#8E2B3A", "corTexto": "#F2C14E",
-                     "tam": 46})
     return objs
 
 

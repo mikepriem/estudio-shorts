@@ -62,6 +62,37 @@ def _api(repo, token, metodo, ruta, cuerpo=None, timeout=60):
         return 0, str(e).encode("utf-8", errors="ignore")
 
 
+def _descargar_zip(repo, token, art_id, timeout=300):
+    """ZIP del artefacto vía urllib SIN depender de requests.
+
+    El endpoint 302 redirige a una URL firmada en otro host; si Authorization
+    viaja a ese host la CDN responde 401. Este opener retira el header al
+    saltar de host (requests lo hace solo; urllib no).
+    """
+    import urllib.request
+
+    class _SinAuthAlRedirigir(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            nuevo = super().redirect_request(req, fp, code, msg, headers, newurl)
+            if nuevo is not None:
+                for hdr in ("Authorization", "authorization"):
+                    nuevo.headers.pop(hdr, None)
+                    nuevo.unredirected_hdrs.pop(hdr, None)
+            return nuevo
+
+    url = f"https://api.github.com/repos/{repo}/actions/artifacts/{art_id}/zip"
+    req = urllib.request.Request(url)
+    req.add_header("Authorization", f"Bearer {token}")
+    req.add_header("Accept", "application/vnd.github+json")
+    op = urllib.request.build_opener(_SinAuthAlRedirigir)
+    try:
+        with op.open(req, timeout=timeout) as resp:
+            return resp.read()
+    except Exception as ex:
+        print(f"[AVISO] descarga zip: {ex}", flush=True)
+        return b""
+
+
 def renderizar(guion, estilo, proyecto_dir, timeout_total=1500, dry_run=False):
     """Sube el guion, renderiza en Actions y descarga el MP4. None si falla."""
     repo, token = cargar_config()
@@ -146,9 +177,9 @@ def renderizar(guion, estilo, proyecto_dir, timeout_total=1500, dry_run=False):
     if not art:
         print("[AVISO] La nube no entrego el artefacto short-final.", flush=True)
         return None
-    # OJO: la descarga del artefacto redirige a una URL firmada; con urllib el
-    # header Authorization viaja a ese host y GitHub responde error. requests
-    # lo retira al cambiar de host, por eso se descarga por aqui.
+    # OJO: la descarga del artefacto redirige a una URL firmada en otro host;
+    # si el header Authorization viaja a ese host GitHub responde 401. Se usa un
+    # opener que retira Authorization al saltar de host (sin depender de requests).
     zip_data = b""
     try:
         import requests as _rq
@@ -160,7 +191,7 @@ def renderizar(guion, estilo, proyecto_dir, timeout_total=1500, dry_run=False):
     except Exception:
         zip_data = b""
     if not zip_data:
-        _st, zip_data = _api(repo, token, "GET", f"actions/artifacts/{art['id']}/zip", timeout=300)
+        zip_data = _descargar_zip(repo, token, art["id"])
     if not zip_data or zip_data[:2] != b"PK":
         print("[AVISO] No se pudo descargar el video de la nube.", flush=True)
         return None

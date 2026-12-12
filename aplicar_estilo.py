@@ -121,6 +121,22 @@ window.RIGS["mulher_velha_svg"] = { tipo: "svg", pele: "#F8E7CF", olhos_cor: "#2
 '''
 
 
+# Parches de objetos.js: montana de dinero de la referencia = ORO (monedas y
+# barras), no billetes verdes.
+OBJ = [
+    ('<path d="${d}" fill="#5e9a4e" stroke="${C}" stroke-width="7" stroke-linejoin="round"/>',
+     '<path d="${d}" fill="#D9A83F" stroke="${C}" stroke-width="7" stroke-linejoin="round"/>'),
+    ("""      if (tipo < 0.62) s += macoSvg(xx, yy, 96, 40, "", (rnd(k + 2) - 0.5) * 40);
+      else if (tipo < 0.82) s += nota(xx, yy, 88, 38, (rnd(k + 3) - 0.5) * 90);
+      else if (tipo < 0.94) s += moedaSvg(xx, yy, 18);
+      else s += barraOuro(xx, yy + 10, 0.8);""",
+     """      if (tipo < 0.65) s += moedaSvg(xx, yy, 20);
+      else if (tipo < 0.85) s += barraOuro(xx, yy + 6, 0.85);
+      else if (tipo < 0.95) s += macoSvg(xx, yy, 96, 40, "", (rnd(k + 2) - 0.5) * 40);
+      else s += nota(xx, yy, 88, 38, (rnd(k + 3) - 0.5) * 90);"""),
+]
+
+
 def _aplicar(ruta, parches, etiqueta):
     if not os.path.exists(ruta):
         print(f"AVISO {etiqueta}: no existe {ruta}")
@@ -158,6 +174,8 @@ def aplicar(pasta):
     base = os.path.join(pasta, "assets", "perfil", "pecas", "rig2")
     n1 = _aplicar(os.path.join(base, "pessoa_svg.js"), PE, "pessoa_svg")
     n2 = _aplicar(os.path.join(base, "rig2.js"), RIG2, "rig2")
+    n4 = _aplicar(os.path.join(pasta, "assets", "perfil", "pecas", "svg", "objetos.js"),
+                  OBJ, "objetos")
     ruta_def = os.path.join(base, "pessoas_svg_def.js")
     n3 = 0
     if os.path.exists(ruta_def):
@@ -165,8 +183,8 @@ def aplicar(pasta):
         if "ESTILO REFERENCIA" not in s:
             open(ruta_def, "a", encoding="utf-8").write(RIGS)
             n3 = 1
-    print(f"ESTILO_OK persona_svg={n1} rig2={n2} rigs={n3} -> {pasta}")
-    return n1 + n2 + n3
+    print(f"ESTILO_OK persona_svg={n1} rig2={n2} rigs={n3} objetos={n4} -> {pasta}")
+    return n1 + n2 + n3 + n4
 
 
 if __name__ == "__main__":

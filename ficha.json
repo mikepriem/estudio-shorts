@@ -67,26 +67,15 @@
    ],
    "objetos": [
     {
-     "tipo": "tacaVinho",
-     "x": 1180,
-     "pes": 905,
-     "escala": 0.9
-    },
-    {
-     "tipo": "calendario",
-     "x": 1250,
-     "pes": 520,
-     "escala": 0.9
-    },
-    {
      "tipo": "cartaz",
-     "x": 720,
-     "pes": 430,
+     "x": 713,
+     "pes": 494,
      "escala": 0.95,
+     "camada": "meio",
+     "w": 520,
      "texto": "VINO PROHIBIDO",
      "cor": "#8E2B3A",
-     "corTexto": "#F2C14E",
-     "tam": 46
+     "corTexto": "#F2C14E"
     }
    ]
   },
@@ -164,10 +153,15 @@
    ],
    "objetos": [
     {
-     "tipo": "calendario",
-     "x": 1250,
-     "pes": 520,
-     "escala": 0.9
+     "tipo": "cartaz",
+     "x": 713,
+     "pes": 494,
+     "escala": 0.95,
+     "camada": "meio",
+     "w": 520,
+     "texto": "VINO PROHIBIDO",
+     "cor": "#8E2B3A",
+     "corTexto": "#F2C14E"
     }
    ]
   },
@@ -244,27 +238,38 @@
    ],
    "objetos": [
     {
+     "tipo": "cartaz",
+     "x": 713,
+     "pes": 494,
+     "escala": 0.95,
+     "camada": "meio",
+     "w": 520,
+     "texto": "VINO PROHIBIDO",
+     "cor": "#8E2B3A",
+     "corTexto": "#F2C14E"
+    },
+    {
      "tipo": "mesaLonga",
-     "x": 1240,
-     "pes": 925,
-     "escala": 0.85
+     "x": 660,
+     "pes": 950,
+     "escala": 0.9
     },
     {
      "tipo": "montanhaDinheiro",
-     "x": 1240,
-     "pes": 875,
-     "escala": 0.62
+     "x": 622,
+     "pes": 970,
+     "escala": 0.45
     },
     {
      "tipo": "sacoDinheiro",
-     "x": 680,
-     "pes": 910,
-     "escala": 0.55
+     "x": 700,
+     "pes": 940,
+     "escala": 0.6
     },
     {
      "tipo": "maco",
-     "x": 820,
-     "pes": 915,
+     "x": 1240,
+     "pes": 950,
      "escala": 0.8
     },
     {
@@ -276,7 +281,7 @@
     },
     {
      "tipo": "moeda",
-     "x": 1050,
+     "x": 960,
      "pes": 520,
      "escala": 0.7,
      "cair": {
@@ -288,12 +293,6 @@
       "escala": 0.7,
       "t": "palavra:42"
      }
-    },
-    {
-     "tipo": "calendario",
-     "x": 1250,
-     "pes": 520,
-     "escala": 0.9
     }
    ]
   }
